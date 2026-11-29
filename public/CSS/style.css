@@ -1,191 +1,348 @@
-body{
-    height: 100%;
-    font-family: "Plus Jakarta Sans", sans-serif !important;
+
+/* ==============================
+   VoyageVista — Global Styling
+================================ */
+
+:root {
+    --vv-primary: #087f8c;
+    --vv-primary-dark: #06636d;
+    --vv-accent: #f4a261;
+    --vv-text: #243238;
+    --vv-muted: #68777c;
+    --vv-bg: #fcfbf8;
+    --vv-border: #e8e9e6;
+}
+
+body {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    color: var(--vv-text);
+    background-color: var(--vv-bg);
 }
 
-.container{
+.container {
     flex: 1;
 }
-/* Navbar */
-.navbar{
-    height: 5rem;
-    background-color: white;
-}
-.fa-mountain-sun{
-    color: rgb(11, 183, 183);
-    font-size: 2rem;
-}
-.nav-link{
-    color: #222222 !important;
-    font-size: 1.15rem !important;
+
+/* ==============================
+   Navbar
+================================ */
+
+.navbar {
+    min-height: 5rem;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--vv-border);
+    padding: 0.8rem 1.5rem;
 }
 
-/* Footer */
-.f-info{
-    background-color:rgba(233, 228, 228, 0.961) ;
+.fa-mountain-sun {
+    color: var(--vv-primary);
+    font-size: 2rem;
+    transition: transform 0.2s ease;
+}
+
+.fa-mountain-sun:hover {
+    transform: translateY(-2px);
+}
+
+.nav-link {
+    color: var(--vv-text) !important;
+    font-size: 1rem !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--vv-primary) !important;
+}
+
+/* ==============================
+   Footer
+================================ */
+
+.f-info {
+    background-color: #f1f3f0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    height:8rem;
-    align-items: space-evenly;
+    align-items: center;
+    min-height: 8rem;
+    padding: 1.25rem 1rem;
     text-align: center;
+    border-top: 1px solid var(--vv-border);
 }
-.f-info-socials,.f-info-links,.f-info-brand{
+
+.f-info-socials,
+.f-info-links,
+.f-info-brand {
     width: 100%;
     display: flex;
-    vertical-align: middle;
     justify-content: center;
+    align-items: center;
     margin-top: 0.5rem;
+    color: var(--vv-muted);
 }
 
-.f-info-socials i{
-    margin-right: 0.9rem;
+.f-info-socials i {
+    margin-right: 1rem;
     font-size: 1.2rem;
-}   
+    transition: color 0.2s ease, transform 0.2s ease;
+}
 
-.f-info-links a{
+.f-info-socials i:hover {
+    color: var(--vv-primary);
+    transform: translateY(-2px);
+}
+
+.f-info-links a {
     text-decoration: none;
-    color: #222222;
-    margin-right: 0.5rem;
-}
-.f-info-links a:hover{
-    text-decoration: underline;
+    color: var(--vv-muted);
+    margin-right: 0.75rem;
+    transition: color 0.2s ease;
 }
 
-/*CARDS*/
-.listing-card{
+.f-info-links a:hover {
+    color: var(--vv-primary);
+}
+
+/* ==============================
+   Listing Cards
+================================ */
+
+.listing-card {
     display: inline-block !important;
     border: none !important;
-    margin: 1.5rem;
+    margin: 1rem;
     padding: 0 !important;
+    background: transparent;
+    transition: transform 0.25s ease;
 }
-.card-img-top{
-    border-radius: 1.5rem !important;
+
+.listing-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-top {
+    border-radius: 1.1rem !important;
     width: 100% !important;
     object-fit: cover !important;
+    transition: filter 0.25s ease;
 }
-.card-text{
+
+.listing-card .card-body {
+    padding: 0.8rem 0.15rem;
+}
+
+.listing-card .card-title,
+.listing-card .card-text {
+    color: var(--vv-text);
     text-decoration: none;
-    color: black;
 }
 
-.card-img-overlay{
+.listing-card .card-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.card-img-overlay {
     opacity: 0;
+    border-radius: 1.1rem;
+    transition: opacity 0.25s ease;
 }
 
-.card-img-overlay:hover{
-    opacity: 0.2;
+.card-img-overlay:hover {
+    opacity: 0.15;
     background-color: white;
 }
 
-/* new listing button */
-.add{
-    background-color: rgb(11, 183, 183)!important;
+/* ==============================
+   Buttons
+================================ */
+
+.add {
+    background-color: var(--vv-primary) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 0.6rem !important;
+    padding: 0.65rem 1.3rem !important;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
 }
 
-/*Show listing*/
-.heading{
+.add:hover {
+    background-color: var(--vv-primary-dark) !important;
+    transform: translateY(-1px);
+}
+
+/* ==============================
+   Listing Details
+================================ */
+
+.heading {
     margin-left: 25px;
+    color: var(--vv-text);
+    font-weight: 700;
 }
 
-.btns{
+.btns {
     display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
-.show-card{
+.show-card {
     width: 80% !important;
-    
+    border: none !important;
+    border-radius: 1rem !important;
+    overflow: hidden;
 }
 
-.img-show{
+.img-show {
     width: 30rem !important;
     height: 20rem;
-    object-fit: fill !important;
+    object-fit: cover !important;
+    border-radius: 1rem;
 }
 
-/* MAP */
-#map{
-    height:400px;
-    width:100% !important;
+/* ==============================
+   Map
+================================ */
+
+#map {
+    height: 400px;
+    width: 100% !important;
+    border-radius: 1rem;
+    overflow: hidden;
 }
 
-/* FILTERS */
-.filter{
-    text-align: center;
-    margin-right: 2rem;
-    margin-left: 3rem;
-    margin-top: 1.25rem;
-    opacity: 0.5;
-}
+/* ==============================
+   Filters
+================================ */
 
-#filters{
+#filters {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: 0.5rem;
 }
 
-.filter:hover{
+.filter {
+    text-align: center;
+    margin: 1rem 1rem 0.5rem;
+    opacity: 0.65;
+    transition: opacity 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.filter:hover {
     opacity: 1;
     cursor: pointer;
+    transform: translateY(-2px);
 }
 
-#filters a{
+#filters a {
     text-decoration: none;
-    color: black;
+    color: var(--vv-text);
 }
 
-.tax-info{
-    display:none;
+.filter.active {
+    color: var(--vv-primary) !important;
+    opacity: 1 !important;
 }
 
-.tax-toggle{
-    border:black 1px solid;
+.tax-info {
+    display: none;
+}
+
+.tax-toggle {
+    border: 1px solid var(--vv-border);
     border-radius: 1rem;
-    padding: 0.5rem 2rem;
-    margin-left: 2rem;
+    padding: 0.5rem 1.25rem;
+    margin: 1rem 0 1rem 2rem;
+    background-color: white;
 }
 
-.btn-search{
+/* ==============================
+   Search
+================================ */
+
+.btn-search {
     margin-left: auto;
 }
 
-.d-flex button{
-    border: solid rgb(1, 18, 18) 1px;
+.d-flex button {
+    border: none;
     border-radius: 50px;
-    color: aliceblue;
-    background-color: rgb(11, 183, 183);
+    color: white;
+    background-color: var(--vv-primary);
+    transition: background-color 0.2s ease;
 }
 
-.d-flex button:hover{
-    border: solid rgb(1, 18, 18) 1px;
-    border-radius: 50px;
-    color: aliceblue;
-    background-color: rgb(11, 183, 183);
+.d-flex button:hover {
+    background-color: var(--vv-primary-dark);
 }
 
-.d-flex i{
-    display:inline;
+.d-flex i {
+    display: inline;
     margin-right: 0.5rem;
 }
 
-.d-flex input{
+.d-flex input {
+    border: 1px solid var(--vv-border);
     border-radius: 50px;
-    padding: 0.5rem 2rem;
+    padding: 0.5rem 1.25rem;
 }
 
-.tax-toggle{
-    margin-top: 1rem;
-    margin-bottom: 1rem;
+.d-flex input:focus {
+    border-color: var(--vv-primary);
+    box-shadow: 0 0 0 0.15rem rgba(8, 127, 140, 0.15);
+    outline: none;
 }
 
-.dropdown-toggle{
-    border: black solid 1px !important;
+/* ==============================
+   Dropdowns
+================================ */
+
+.dropdown-toggle {
+    border: 1px solid var(--vv-border) !important;
+    border-radius: 0.6rem !important;
 }
 
-.filter.active{
-    color: rgb(11, 183, 183) !important;
-    opacity: 1 !important;
+/* ==============================
+   Responsive
+================================ */
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .listing-card {
+        margin: 0.75rem 0;
+    }
+
+    .show-card {
+        width: 100% !important;
+    }
+
+    .img-show {
+        width: 100% !important;
+        height: auto;
+        max-height: 22rem;
+    }
+
+    .tax-toggle {
+        margin-left: 0;
+    }
+
+    .btn-search {
+        margin-left: 0;
+    }
+
+    #filters {
+        justify-content: center;
+    }
 }
