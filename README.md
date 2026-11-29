@@ -68,7 +68,7 @@ It provides an intuitive interface, secure authentication, rich media support, a
 - **Database**: Hosted on MongoDB Atlas
 
 ## Author
-Tanmay Tyagi – [GitHub](https://github.com/parin1501)
+Parin Manglik – [GitHub](https://github.com/parin1501)
 
 ## Live Demo
 [VoyageVista on render](https://VoyageVista.onrender.com/listings)
